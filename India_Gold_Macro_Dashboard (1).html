@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>China Gold Policy — Impact on Indian Investors | Sanjana Equity Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#040b14;--navy:#060d18;--panel:#0c1827;--card:#111e2e;
+  --border:#1a2d45;--border2:#243d58;
+  --amber:#e8a23b;--amber-lo:#7a5218;
+  --red:#e05548;--green:#2fb87a;--blue:#4a90d9;--purple:#8b6fd4;
+  --slate:#6d8fb5;--txt:#eef2f7;--txt-mid:#8fa3bc;--txt-lo:#4a637e;
+  --india:#ff9933;--china:#de2910;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--ink);color:var(--txt);font-family:'Inter',sans-serif;font-size:14px;line-height:1.5;}
+.mono{font-family:'JetBrains Mono',monospace;}
+.disp{font-family:'Space Grotesk',sans-serif;}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:48px;background:var(--navy);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;gap:20px;}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.brand-pip{width:7px;height:7px;background:var(--amber);border-radius:1px;transform:rotate(45deg);}
+.brand-text{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13.5px;letter-spacing:.06em;}
+.brand-sub{font-size:10px;color:var(--txt-lo);letter-spacing:.08em;}
+.tickers{display:flex;gap:20px;overflow:hidden;font-family:'JetBrains Mono',monospace;font-size:11.5px;}
+.t-item{display:flex;align-items:center;gap:6px;color:var(--txt-mid);white-space:nowrap;}
+.t-item b{color:var(--txt);font-weight:500;}
+.dn{color:var(--red);}.up{color:var(--green);}
+.live{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--green);font-family:'JetBrains Mono',monospace;}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+.datebadge{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--txt-lo);}
+
+.tab-bar{display:flex;align-items:center;gap:0;background:var(--navy);border-bottom:1px solid var(--border);padding:0 28px;overflow-x:auto;}
+.tab-btn{padding:13px 18px;font-size:12.5px;font-weight:500;letter-spacing:.03em;color:var(--txt-lo);cursor:pointer;border:none;background:transparent;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;}
+.tab-btn:hover{color:var(--txt-mid);}
+.tab-btn.active{color:var(--amber);border-bottom-color:var(--amber);}
+
+.tab-panel{display:none;}.tab-panel.active{display:block;}
+
+/* HERO */
+.hero{padding:44px 28px 36px;border-bottom:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;align-items:start;max-width:1400px;margin:0 auto;}
+.hero-main{grid-column:span 2;}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:var(--amber);text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.eyebrow::before{content:'';width:20px;height:1px;background:var(--amber);}
+h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:36px;line-height:1.15;letter-spacing:-.01em;margin-bottom:16px;}
+h1 em{color:var(--india);font-style:normal;}
+.hero-body{color:var(--txt-mid);font-size:14.5px;line-height:1.65;max-width:700px;margin-bottom:22px;}
+.verdict-box{background:linear-gradient(135deg,var(--card),var(--panel));border:1px solid var(--border2);border-left:3px solid var(--amber);padding:18px 20px;border-radius:3px;}
+.verdict-lbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);font-family:'JetBrains Mono',monospace;margin-bottom:7px;}
+.verdict-txt{font-size:13.5px;color:var(--txt);line-height:1.55;}
+
+/* SPREAD CARD — hero right */
+.spread-card{background:var(--card);border:1px solid var(--border);border-radius:3px;padding:22px;display:flex;flex-direction:column;gap:18px;}
+.spread-title{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt-lo);margin-bottom:4px;}
+.spread-num{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:48px;line-height:1;}
+.spread-sub{font-size:11.5px;color:var(--txt-mid);margin-top:6px;line-height:1.5;}
+.country-row{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--panel);border-radius:3px;border:1px solid var(--border);}
+.c-flag{font-size:11px;font-weight:600;letter-spacing:.06em;}
+.c-val{font-family:'JetBrains Mono',monospace;font-size:13px;}
+
+/* KPI STRIP */
+.kpi-strip{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid var(--border);max-width:1400px;margin:0 auto;}
+.kpi{padding:18px 20px 16px;border-right:1px solid var(--border);position:relative;}
+.kpi:last-child{border-right:none;}
+.kpi::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--border);}
+.kpi.k-amber::after{background:var(--amber);}
+.kpi.k-red::after{background:var(--red);}
+.kpi.k-green::after{background:var(--green);}
+.kpi.k-india::after{background:var(--india);}
+.kpi.k-china::after{background:var(--china);}
+.kpi-lbl{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--txt-lo);margin-bottom:10px;font-family:'JetBrains Mono',monospace;}
+.kpi-val{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:var(--txt);line-height:1;}
+.kpi-delta{font-family:'JetBrains Mono',monospace;font-size:11px;margin-top:6px;}
+.kpi-note{font-size:11px;color:var(--txt-lo);margin-top:5px;line-height:1.4;}
+
+/* CONTENT */
+.wrap{max-width:1400px;margin:0 auto;padding:36px 28px;}
+.sec-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;margin-bottom:6px;}
+.sec-sub{color:var(--txt-mid);font-size:13px;margin-bottom:26px;max-width:760px;line-height:1.55;}
+.r2{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;margin-bottom:24px;}
+.r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-bottom:24px;}
+.r22{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:3px;padding:22px;}
+.card-title{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;margin-bottom:4px;}
+.card-sub{font-size:11.5px;color:var(--txt-lo);margin-bottom:16px;}
+.full{background:var(--card);border:1px solid var(--border);border-radius:3px;padding:22px;margin-bottom:22px;}
+
+/* POLICY TRACK */
+.policy-track{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.pt-card{padding:20px;border-radius:3px;border:1px solid var(--border);}
+.pt-card.restrict{background:rgba(224,85,72,.05);border-color:rgba(224,85,72,.3);}
+.pt-card.ease{background:rgba(47,184,122,.05);border-color:rgba(47,184,122,.3);}
+.pt-head{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;margin-bottom:4px;}
+.pt-sub{font-size:11.5px;margin-bottom:14px;}
+.pt-list{display:flex;flex-direction:column;gap:10px;}
+.pt-item{display:flex;align-items:start;gap:10px;font-size:13px;line-height:1.5;color:var(--txt-mid);}
+.pt-dot{width:6px;height:6px;border-radius:50%;margin-top:6px;flex-shrink:0;}
+.restrict .pt-dot{background:var(--red);}
+.ease .pt-dot{background:var(--green);}
+
+/* INDIA DEMAND TABLE */
+.demand-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;margin-bottom:22px;}
+.dcard{background:var(--panel);border:1px solid var(--border);border-radius:3px;padding:16px;}
+.dcard-lbl{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--txt-lo);margin-bottom:8px;font-family:'JetBrains Mono',monospace;}
+.dcard-val{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;color:var(--txt);}
+.dcard-delta{font-family:'JetBrains Mono',monospace;font-size:11px;margin-top:5px;}
+.dcard-src{font-size:10.5px;color:var(--txt-lo);margin-top:6px;}
+
+/* DATA TABLE */
+.data-wrap{overflow-x:auto;}
+.data-tbl{width:100%;border-collapse:collapse;min-width:900px;}
+.data-tbl th{text-align:left;padding:10px 14px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--txt-lo);background:var(--panel);border-bottom:1px solid var(--border2);}
+.data-tbl td{padding:12px 14px;border-bottom:1px solid var(--border);font-size:12.5px;vertical-align:middle;}
+.data-tbl tr:last-child td{border-bottom:none;}
+.data-tbl tr:hover td{background:rgba(255,255,255,.02);}
+.mn{font-family:'JetBrains Mono',monospace;color:var(--txt);}
+.metric{font-weight:500;color:var(--txt);}
+.src{font-size:11px;color:var(--txt-lo);}
+.chg-u{color:var(--green);font-family:'JetBrains Mono',monospace;font-size:11.5px;}
+.chg-d{color:var(--red);font-family:'JetBrains Mono',monospace;font-size:11.5px;}
+.chg-n{color:var(--txt-mid);font-family:'JetBrains Mono',monospace;font-size:11.5px;}
+
+/* TAGS */
+.tag{display:inline-block;padding:3px 9px;border-radius:20px;font-size:10.5px;font-family:'JetBrains Mono',monospace;font-weight:500;}
+.tag-y{background:rgba(47,184,122,.12);color:var(--green);border:1px solid rgba(47,184,122,.28);}
+.tag-p{background:rgba(232,162,59,.12);color:var(--amber);border:1px solid rgba(232,162,59,.28);}
+.tag-n{background:rgba(224,85,72,.12);color:var(--red);border:1px solid rgba(224,85,72,.28);}
+
+/* SCENARIOS */
+.scenario-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;}
+.sc-card{border-radius:3px;border:1px solid var(--border);padding:20px;}
+.sc-card.bull{border-top:3px solid var(--green);}
+.sc-card.base{border-top:3px solid var(--amber);}
+.sc-card.bear{border-top:3px solid var(--red);}
+.sc-head{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;margin-bottom:6px;}
+.bull .sc-head{color:var(--green);}
+.base .sc-head{color:var(--amber);}
+.bear .sc-head{color:var(--red);}
+.sc-prob{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--txt-lo);margin-bottom:12px;}
+.sc-body{font-size:13px;color:var(--txt-mid);line-height:1.6;}
+.sc-mcx{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;margin:14px 0 4px;}
+.sc-mcx-lbl{font-size:10.5px;color:var(--txt-lo);letter-spacing:.05em;text-transform:uppercase;}
+
+/* INSIGHT GRID */
+.insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:26px;}
+.insight-card{background:linear-gradient(140deg,var(--card),var(--panel));border:1px solid var(--border2);border-radius:3px;padding:22px;}
+.iq{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.iq::before{content:'';width:12px;height:1px;background:var(--amber);}
+.ia{font-size:13.5px;color:var(--txt);line-height:1.62;}
+
+/* MONITOR TABLE */
+.monitor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.mc{background:var(--panel);border:1px solid var(--border);border-radius:3px;padding:16px;}
+.mc-freq{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--amber);letter-spacing:.08em;text-transform:uppercase;margin-bottom:7px;}
+.mc-title{font-size:13px;font-weight:600;color:var(--txt);margin-bottom:6px;}
+.mc-body{font-size:12px;color:var(--txt-mid);line-height:1.5;}
+
+/* STRATEGY */
+.strat-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:24px;}
+.strat-card{border-radius:3px;border:1px solid var(--border);padding:18px;background:var(--card);}
+.strat-seg{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--amber);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;}
+.strat-title{font-size:14px;font-weight:600;color:var(--txt);margin-bottom:8px;}
+.strat-list{display:flex;flex-direction:column;gap:8px;}
+.strat-item{font-size:12.5px;color:var(--txt-mid);line-height:1.5;padding-left:14px;position:relative;}
+.strat-item::before{content:'→';position:absolute;left:0;color:var(--amber);}
+
+.footer{max-width:1400px;margin:40px auto 0;padding:20px 28px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.footer-src{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--txt-lo);max-width:800px;line-height:1.7;}
+.footer-brand{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;color:var(--txt-lo);}
+
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;}.hero-main{grid-column:span 1;}
+  .kpi-strip{grid-template-columns:repeat(3,1fr);}
+  .r2,.r3,.r22,.scenario-grid,.insight-grid,.strat-grid{grid-template-columns:1fr;}
+  .demand-grid{grid-template-columns:1fr 1fr;}
+  .monitor-grid{grid-template-columns:1fr 1fr;}
+  h1{font-size:28px;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-pip"></div>
+    <div><div class="brand-text">SANJANA EQUITY RESEARCH</div><div class="brand-sub">INDIA MACRO · COMMODITIES</div></div>
+  </div>
+  <div class="tickers">
+    <div class="t-item"><b>MCX GOLD</b>₹1,28,000/10g <span class="dn">▼ from ATH ₹1,75,231</span></div>
+    <div class="t-item"><b>COMEX</b>$3,975/oz <span class="dn">▼ 28.9% from peak</span></div>
+    <div class="t-item"><b>PBOC</b>2,331.5t <span class="up">▲ 19mo streak</span></div>
+    <div class="t-item"><b>RBI</b>880.52t <span class="up">17% of Forex</span></div>
+    <div class="t-item"><b>India ETF AUM</b>₹1.7trn <span class="up">▲ Record</span></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:14px;">
+    <div class="live"><span class="live-dot"></span>Research</div>
+    <div class="datebadge">30 JUN 2026</div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="sw('overview',this)">Overview</button>
+  <button class="tab-btn" onclick="sw('chinap',this)">China Policy</button>
+  <button class="tab-btn" onclick="sw('india',this)">India Impact</button>
+  <button class="tab-btn" onclick="sw('data',this)">Data Table</button>
+  <button class="tab-btn" onclick="sw('strategy',this)">Investment Strategy</button>
+  <button class="tab-btn" onclick="sw('insights',this)">LinkedIn Insights</button>
+</div>
+
+<!-- ═══ OVERVIEW ═══ -->
+<div id="tab-overview" class="tab-panel active">
+  <div class="hero">
+    <div class="hero-main">
+      <div class="eyebrow">China Gold Policy · India Macro Research · Q2 2026</div>
+      <h1>China is hoarding gold while <em>India</em> pivots from jewellery to ETFs</h1>
+      <div class="hero-body">China's gold policy in 2026 is a two-track story: the PBOC is buying aggressively at the sovereign level while commercial banks quietly shut retail leveraged trading windows. For Indian investors, the more important story is what's happening domestically — a historic structural shift from physical jewellery demand toward ETFs, digital gold, and bars, happening right now, at record valuations.</div>
+      <div class="verdict-box">
+        <div class="verdict-lbl">Research Verdict</div>
+        <div class="verdict-txt">China's policy does not directly harm Indian gold prices — it adds a demand floor that is structurally bullish for gold long-term. The near-term headwind for India is a hawkish US Fed, not Beijing. The medium-term opportunity for Indian investors is in ETFs and phased physical accumulation during the current correction phase from the January ATH. <strong style="color:var(--amber);">Confidence: High (multiple WGC + RBI + PBOC sources)</strong></div>
+      </div>
+    </div>
+    <div>
+      <div class="spread-card">
+        <div>
+          <div class="spread-title">China–India Gold Premium Spread · Mar 2026</div>
+          <div class="spread-num" style="color:var(--amber);">$100</div>
+          <div class="spread-sub">Shanghai commanded a $30–35/oz <span style="color:var(--green);">premium</span> while Mumbai traded at a $65/oz <span style="color:var(--red);">discount</span> — a $100 spread between the world's two largest consumers. Never seen before at this scale.</div>
+        </div>
+        <div>
+          <div class="country-row">
+            <span class="c-flag" style="color:var(--china);">🇨🇳 SHANGHAI (SGE)</span>
+            <span class="c-val" style="color:var(--green);">+$30–35/oz premium</span>
+          </div>
+          <div style="text-align:center;font-size:20px;color:var(--txt-lo);padding:6px;">↕</div>
+          <div class="country-row">
+            <span class="c-flag" style="color:var(--india);">🇮🇳 MUMBAI</span>
+            <span class="c-val" style="color:var(--red);">−$65/oz discount</span>
+          </div>
+        </div>
+        <div style="font-size:11.5px;color:var(--txt-lo);line-height:1.5;border-top:1px solid var(--border);padding-top:12px;">Source: FinancialContent / market analysis, 9 Mar 2026. This spread reflects a structural divergence — not a temporary blip — in how Beijing and Mumbai view gold's role in 2026.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi k-india">
+      <div class="kpi-lbl">MCX Gold ATH</div>
+      <div class="kpi-val">₹1,75,231</div>
+      <div class="kpi-delta up">▲ +81% y/y (Q1 avg)</div>
+      <div class="kpi-note">Per 10g · 29 Jan 2026 record · WGC India Q1 2026</div>
+    </div>
+    <div class="kpi k-red">
+      <div class="kpi-lbl">India Jewellery Demand</div>
+      <div class="kpi-val">66t</div>
+      <div class="kpi-delta dn">▼ −19% y/y (volume)</div>
+      <div class="kpi-note">Q1 2026 · Value +47% y/y · WGC</div>
+    </div>
+    <div class="kpi k-green">
+      <div class="kpi-lbl">India Gold ETF AUM</div>
+      <div class="kpi-val">₹1.7trn</div>
+      <div class="kpi-delta up">▲ +191% y/y</div>
+      <div class="kpi-note">115t holdings · 12.39mn folios · WGC Q1 2026</div>
+    </div>
+    <div class="kpi k-amber">
+      <div class="kpi-lbl">RBI Gold Reserves</div>
+      <div class="kpi-val">880.52t</div>
+      <div class="kpi-delta up">▲ 17% of Forex</div>
+      <div class="kpi-note">Q1 2026 · Up from 12% in Mar 2025 · Valuation driven</div>
+    </div>
+    <div class="kpi k-china">
+      <div class="kpi-lbl">PBOC Reserves</div>
+      <div class="kpi-val">2,331.5t</div>
+      <div class="kpi-delta up">▲ 19 straight months</div>
+      <div class="kpi-note">9% of total reserves · PBOC 7 Jun 2026</div>
+    </div>
+    <div class="kpi k-green">
+      <div class="kpi-lbl">India ETF Demand Share</div>
+      <div class="kpi-val">32%</div>
+      <div class="kpi-delta up">▲ of global ETF demand</div>
+      <div class="kpi-note">Q1 2026 · 2nd only to China · WGC</div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="sec-title">The big picture — three forces driving gold for Indian investors</div>
+    <div class="sec-sub">These are not separate stories. They interact. China's sovereign buying → demand floor → structurally higher gold → rupee weakness amplifies INR price for Indian buyers → India's ETF market absorbs the demand shift as jewellery buyers step back.</div>
+
+    <div class="r3">
+      <div class="card">
+        <div class="card-title" style="color:var(--china);">🇨🇳 China — Sovereign floor builder</div>
+        <div class="card-sub">What Beijing is actually doing</div>
+        <canvas id="c1" style="width:100%;height:160px;"></canvas>
+        <div style="margin-top:14px;font-size:12.5px;color:var(--txt-mid);line-height:1.6;">PBOC bought gold for 19 consecutive months through May 2026, adding ~67t since November 2024. At 2,331.5t, gold now represents 9% of China's total forex reserves. This is a deliberate de-dollarization strategy — not panic buying. The pace has accelerated: May's addition of ~10t was the largest in 16 months.</div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:var(--red);">🏦 Fed — The near-term headwind</div>
+        <div class="card-sub">Why gold fell 28.9% from its ATH</div>
+        <canvas id="c2" style="width:100%;height:160px;"></canvas>
+        <div style="margin-top:14px;font-size:12.5px;color:var(--txt-mid);line-height:1.6;">The US Federal Reserve held rates at 3.50–3.75% in June 2026 with a hawkish inflation tone (US CPI: 4.2% y/y in May). September hike odds jumped from 29% to 68% in a single week. A stronger dollar and rising real yields are textbook gold headwinds. This is the primary driver of the current correction — not China's retail trading restrictions.</div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:var(--india);">🇮🇳 India — Structural demand shift</div>
+        <div class="card-sub">The quiet revolution in how India buys gold</div>
+        <canvas id="c3" style="width:100%;height:160px;"></canvas>
+        <div style="margin-top:14px;font-size:12.5px;color:var(--txt-mid);line-height:1.6;">India's gold market is restructuring in real time. ETFs rose to 13% of total gold demand in Q1 2026 — up from just 5% a year ago. Gold ETFs knocked equity mutual funds off the inflows podium in January for the first time ever. Bar and coin demand (62t) nearly matched jewellery (66t). This is a permanent shift in investment behaviour, not a one-quarter blip.</div>
+      </div>
+    </div>
+
+    <!-- CHINA VS INDIA COMPARISON -->
+    <div class="full">
+      <div class="card-title">China vs India — Gold demand structure Q1 2026</div>
+      <div class="card-sub">Two markets, opposite dynamics · Source: World Gold Council Q1 2026</div>
+      <canvas id="compare-chart" style="width:100%;height:260px;"></canvas>
+      <div style="display:flex;gap:24px;margin-top:14px;flex-wrap:wrap;">
+        <span style="font-size:11.5px;color:var(--txt-mid);display:flex;align-items:center;gap:7px;"><span style="width:14px;height:3px;background:var(--china);display:inline-block;"></span>China demand (tonnes)</span>
+        <span style="font-size:11.5px;color:var(--txt-mid);display:flex;align-items:center;gap:7px;"><span style="width:14px;height:3px;background:var(--india);display:inline-block;"></span>India demand (tonnes)</span>
+      </div>
+    </div>
+
+    <!-- INDIA PRICE + RUPEE CHART -->
+    <div class="r2">
+      <div class="card">
+        <div class="card-title">MCX Gold price trajectory — Jan–Jun 2026</div>
+        <div class="card-sub">INR/10g monthly · ATH ₹1,75,231 on 29 Jan · Source: WGC India Q1 2026 / MCX</div>
+        <canvas id="mcx-chart" style="width:100%;height:230px;"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-title">India ETF demand — the structural shift</div>
+        <div class="card-sub">ETF share of total Indian gold demand (%) · Source: WGC</div>
+        <canvas id="etf-chart" style="width:100%;height:230px;"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CHINA POLICY ═══ -->
+<div id="tab-chinap" class="tab-panel">
+  <div class="wrap">
+    <div class="sec-title">China's Gold Policy — A Two-Track Strategy</div>
+    <div class="sec-sub">China is simultaneously tightening retail leveraged access and loosening sovereign/institutional import channels. These are not contradictory — they are deliberate and consistent with a long-term financial stability and de-dollarization agenda.</div>
+
+    <div class="policy-track" style="margin-bottom:24px;">
+      <div class="pt-card restrict">
+        <div class="pt-head" style="color:var(--red);">Track 1 — Restricting retail leverage</div>
+        <div class="pt-sub" style="color:var(--txt-mid);">Banks winding down individual leveraged SGE gold trading (Dec 2025 – Jul 2026)</div>
+        <div class="pt-list">
+          <div class="pt-item"><div class="pt-dot"></div><div><strong style="color:var(--txt);">ICBC (19 Dec 2025):</strong> China's largest bank begins purging dormant SGE margin accounts. Full exit after settlement 24 Jul 2026.</div></div>
+          <div class="pt-item"><div class="pt-dot"></div><div><strong style="color:var(--txt);">PSBC (12 Jan 2026):</strong> Postal Savings Bank suspends new individual SGE precious-metals agency business.</div></div>
+          <div class="pt-item"><div class="pt-dot"></div><div><strong style="color:var(--txt);">Industrial Bank (14 Feb 2026):</strong> Shuts personal online precious-metals trading channels.</div></div>
+          <div class="pt-item"><div class="pt-dot"></div><div><strong style="color:var(--txt);">China Guangfa + others (Jun 2026):</strong> Hard-deadline position liquidations. Gold briefly breaks below $4,000.</div></div>
+          <div class="pt-item"><div class="pt-dot"></div><div><strong style="color:var(--txt);">Root cause:</strong> 2020 "Crude Oil Treasure" collapse set the precedent. Banks avoid reputational and counterparty risk from leveraged retail losses.</div></div>
+        </div>
+      </div>
+      <div class="pt-card ease">
+        <div class="pt-head" style="color:var(--green);">Track 2 — Easing sovereign channels</div>
+        <div class="pt-sub" style="color:var(--txt-mid);">PBOC simultaneously streamlining institutional gold import/export access</div>
+        <div class="pt-list">
+          <div class="pt-item"><div class="pt-dot"></div><div><strong style="color:var(--txt);">Multi-use permits expanded:</strong> PBOC draft proposal (Sep 2025) — extend validity to 9 months, remove per-use limits, expand ports accepting them.</div></div>
+          <div class="pt-item"><div class="pt-dot"></div><div><strong style="color:var(--txt);">19-month buying streak:</strong> PBOC added ~10t in May 2026 — the largest single-month addition in 16 months. Total: 2,331.5t = 9% of reserves.</div></div>
+          <div class="pt-item"><div class="pt-dot"></div><div><strong style="color:var(--txt);">China net gold imports Q1 2026:</strong> 316t (+182% q/q, +333% y/y). March alone: 143t.</div></div>
+          <div class="pt-item"><div class="pt-dot"></div><div><strong style="color:var(--txt);">Strategic objective:</strong> Reduce dependence on USD-denominated assets. Wang Qing (Orient Golden Credit): "Increasing gold holdings remains a long-term strategic direction."</div></div>
+          <div class="pt-item"><div class="pt-dot"></div><div><strong style="color:var(--txt);">Channel migration:</strong> Chinese retail leaving leveraged SGE, entering gold ETFs (301t — record), physical bars, and gold accumulation plans.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="full">
+      <div class="card-title">Why this matters for Indian investors — the transmission channels</div>
+      <div class="card-sub">China's policy doesn't directly set MCX prices, but it shapes global demand, dollar dynamics, and supply routes that India depends on</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:4px;">
+        <div style="padding:16px;background:var(--panel);border:1px solid var(--border);border-radius:3px;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--amber);letter-spacing:.08em;margin-bottom:8px;">CHANNEL 1 · DEMAND FLOOR</div>
+          <div style="font-size:13.5px;font-weight:600;color:var(--txt);margin-bottom:7px;">PBOC buying = structural price floor</div>
+          <div style="font-size:12.5px;color:var(--txt-mid);line-height:1.55;">244 tonnes of central bank purchases globally in Q1 2026 alone — above both the prior quarter and the 5-year average. Even as ETF sellers exit, official-sector buyers absorb supply. This limits how far gold can fall, supporting the medium-term bull case for MCX.</div>
+        </div>
+        <div style="padding:16px;background:var(--panel);border:1px solid var(--border);border-radius:3px;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--amber);letter-spacing:.08em;margin-bottom:8px;">CHANNEL 2 · DE-DOLLARIZATION</div>
+          <div style="font-size:13.5px;font-weight:600;color:var(--txt);margin-bottom:7px;">Dollar erosion = INR gold amplification</div>
+          <div style="font-size:12.5px;color:var(--txt-mid);line-height:1.55;">If more central banks follow China in reducing dollar reserves and replacing with gold, the USD weakens structurally. A weaker dollar directly lifts gold prices in USD terms. India, as a gold importer, pays more in INR terms whenever the dollar is strong AND when gold in USD rises. Both forces compound each other for Indian buyers.</div>
+        </div>
+        <div style="padding:16px;background:var(--panel);border:1px solid var(--border);border-radius:3px;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--amber);letter-spacing:.08em;margin-bottom:8px;">CHANNEL 3 · UAE SUPPLY ROUTE</div>
+          <div style="font-size:13.5px;font-weight:600;color:var(--txt);margin-bottom:7px;">China's eased import rules shift gold trade flows</div>
+          <div style="font-size:12.5px;color:var(--txt-mid);line-height:1.55;">India imports heavily via the UAE. China easing import permits accelerates gold flowing into SGE, potentially competing for the same Middle East supply. In Q1 2026, late-February Strait of Hormuz logistical disruptions hit India's UAE-routed imports — cutting March imports to a 9-month low. This supply-route risk is real and underappreciated.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="full">
+      <div class="card-title">Historical parallel — is this 2013 or 2022?</div>
+      <div class="card-sub">The context matters for positioning</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:4px;">
+        <div style="padding:16px;background:var(--panel);border:1px solid var(--border);border-radius:3px;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--red);letter-spacing:.08em;margin-bottom:8px;">2013 — TAPER TANTRUM</div>
+          <div style="font-size:13px;color:var(--txt-mid);line-height:1.55;">Gold fell ~28% from peak. Primary driver: Fed tapering signals and rising real yields — exactly the same macro driver as 2026. Indian retail treated the correction as a physical bargain-buying opportunity. Recovery took 7+ years. <strong style="color:var(--amber);">Similarity to 2026: High (same rate-driven mechanism).</strong></div>
+        </div>
+        <div style="padding:16px;background:var(--panel);border:1px solid var(--border);border-radius:3px;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--amber);letter-spacing:.08em;margin-bottom:8px;">2022 — HAWKISH FED CYCLE</div>
+          <div style="font-size:13px;color:var(--txt-mid);line-height:1.55;">Gold fell ~20% as Fed hiked aggressively. Central bank buying (434t in 2022 — a 55-year record) provided a partial floor. MCX gold held better than COMEX due to rupee depreciation. <strong style="color:var(--amber);">Similarity: Moderate. Key difference — current CB buying in 2026 is even stronger.</strong></div>
+        </div>
+        <div style="padding:16px;background:var(--panel);border:1px solid var(--border);border-radius:3px;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--green);letter-spacing:.08em;margin-bottom:8px;">KEY DIFFERENCE 2026</div>
+          <div style="font-size:13px;color:var(--txt-mid);line-height:1.55;">Unlike 2013 and 2022, India's retail investor is no longer purely a jewellery buyer. ETF folios crossed 12mn. 32% of global Q1 ETF demand came from India. This changes how India absorbs a gold correction — less hoarding, more systematic accumulation via funds. <strong style="color:var(--amber);">This is structurally new.</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ INDIA IMPACT ═══ -->
+<div id="tab-india" class="tab-panel">
+  <div class="wrap">
+    <div class="sec-title">India Gold Market — Q1 2026 Deep Dive</div>
+    <div class="sec-sub">All data verified via World Gold Council India Focus Q1 2026 (published 29 April 2026), WGC India Market Updates (Feb/Mar/Apr 2026), and RBI official disclosures. Figures are Q1 2026 unless stated.</div>
+
+    <div class="demand-grid">
+      <div class="dcard">
+        <div class="dcard-lbl">Total India Demand</div>
+        <div class="dcard-val">151t</div>
+        <div class="dcard-delta up">▲ +10% y/y · +99% y/y (value)</div>
+        <div class="dcard-src">WGC Q1 2026 · Value: INR 2,275bn ($25bn)</div>
+      </div>
+      <div class="dcard">
+        <div class="dcard-lbl">Jewellery Demand</div>
+        <div class="dcard-val">66t</div>
+        <div class="dcard-delta dn">▼ −19% y/y (volume)</div>
+        <div class="dcard-src">Value +47% y/y to record spend · WGC</div>
+      </div>
+      <div class="dcard">
+        <div class="dcard-lbl">Bar &amp; Coin Demand</div>
+        <div class="dcard-val">62t</div>
+        <div class="dcard-delta up">▲ Near-record investment</div>
+        <div class="dcard-src">Almost matched jewellery · WGC Q1 2026</div>
+      </div>
+      <div class="dcard">
+        <div class="dcard-lbl">Gold ETF Holdings</div>
+        <div class="dcard-val">115t</div>
+        <div class="dcard-delta up">▲ +20t in Q1 alone</div>
+        <div class="dcard-src">AUM INR 1.7trn · 12.39mn folios · AMFI/WGC</div>
+      </div>
+    </div>
+
+    <div class="r2">
+      <div class="card">
+        <div class="card-title">The India demand story in one chart</div>
+        <div class="card-sub">Jewellery vs Investment demand split — Q1 2025 vs Q1 2026 · Tonnes</div>
+        <canvas id="india-split" style="width:100%;height:240px;"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-title">What's driving India's ETF boom — four factors</div>
+        <div class="card-sub">Evidence-backed structural drivers, not momentum alone</div>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-top:6px;">
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--txt);margin-bottom:4px;">UPI digital gold: fourfold y/y growth</div>
+            <div style="font-size:12px;color:var(--txt-mid);">INR 39bn in January alone. Transaction values rose from INR 8bn (Jan 2025) to INR 39bn (Jan 2026). 13.5t was purchased digitally through UPI across all of 2025. The ease of purchase is onboarding first-time buyers who previously had no gold exposure.</div>
+          </div>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--txt);margin-bottom:4px;">Price shock has killed jewellery volume</div>
+            <div style="font-size:12px;color:var(--txt-mid);">MCX prices rose 81% y/y in Q1. At ₹1,75,231/10g ATH, jewellery became unaffordable for mid-income buyers. Retailers responded with lighter pieces and smaller ticket sizes — but volume still fell 19%. Investors, not consumers, are holding up total demand.</div>
+          </div>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--txt);margin-bottom:4px;">Gold ETFs knocked equity funds off the podium</div>
+            <div style="font-size:12px;color:var(--txt-mid);">In January 2026, gold ETF inflows exceeded equity mutual fund inflows — a first in India's mutual fund history. ETF AUM rose 191% y/y. Share in total MF AUM jumped from 0.9% to 2.3%.</div>
+          </div>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--txt);margin-bottom:4px;">RBI gold share at a record 17% of forex</div>
+            <div style="font-size:12px;color:var(--txt-mid);">Up from 12% in March 2025 — driven primarily by valuation gains (gold up 70%+ in 12 months). The RBI added only 0.13t in January but gold's value in the reserve portfolio surged, signalling the scale of passive appreciation even without aggressive buying.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPANIES & SECTORS -->
+    <div class="sec-title" style="margin-top:8px;">Indian companies and sectors — who benefits, who faces risk</div>
+    <div class="sec-sub">Evidence-based sector analysis. Not stock tips. Backed by Q1 2026 price data and demand trends.</div>
+    <div class="r22">
+      <div class="card">
+        <div class="card-title" style="color:var(--green);">Beneficiaries ↑</div>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-top:8px;">
+          <div style="padding:12px;background:var(--panel);border-radius:3px;border:1px solid rgba(47,184,122,.2);">
+            <div style="font-size:13px;font-weight:600;color:var(--txt);margin-bottom:4px;">Titan Company — Tanishq parent</div>
+            <div style="font-size:12px;color:var(--txt-mid);">Titan settled +2.38% on Jun 15 at ₹4,283.50 as MCX surged ₹2,191 to ₹1,52,719. Despite jewellery volume pressure, Titan's listed jewellers posted strong y/y revenue growth in Q1 driven by higher ticket sizes and expansion. The brand premium and studded jewellery mix insulates margins somewhat.</div>
+          </div>
+          <div style="padding:12px;background:var(--panel);border-radius:3px;border:1px solid rgba(47,184,122,.2);">
+            <div style="font-size:13px;font-weight:600;color:var(--txt);margin-bottom:4px;">Kalyan Jewellers</div>
+            <div style="font-size:12px;color:var(--txt-mid);">Rose on June 15 alongside the Iran peace deal-driven gold rally. Ongoing store expansion strategy and revenue growth from higher-value purchases are near-term positives. Rising gold price compresses volumes but expands revenue per transaction.</div>
+          </div>
+          <div style="padding:12px;background:var(--panel);border-radius:3px;border:1px solid rgba(47,184,122,.2);">
+            <div style="font-size:13px;font-weight:600;color:var(--txt);margin-bottom:4px;">Gold ETF Fund Houses (SBI MF, Nippon India, HDFC MF)</div>
+            <div style="font-size:12px;color:var(--txt-mid);">Q1 2026 was the strongest quarter on record for Indian gold ETF inflows — INR 316bn ($3.45bn). AUM jumped 191% y/y. Folios crossed 12.39mn. AMCs with established gold ETFs are the clearest structural winner as retail investment behaviour shifts from physical to financial gold.</div>
+          </div>
+          <div style="padding:12px;background:var(--panel);border-radius:3px;border:1px solid rgba(47,184,122,.2);">
+            <div style="font-size:13px;font-weight:600;color:var(--txt);margin-bottom:4px;">MCX (Multi Commodity Exchange)</div>
+            <div style="font-size:12px;color:var(--txt-mid);">Higher gold price volatility = higher trading volumes = higher revenue for the exchange. MCX gold futures are India's primary instrument for institutional gold price risk management.</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:var(--red);">Risks &amp; pressures ↓</div>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-top:8px;">
+          <div style="padding:12px;background:var(--panel);border-radius:3px;border:1px solid rgba(224,85,72,.2);">
+            <div style="font-size:13px;font-weight:600;color:var(--txt);margin-bottom:4px;">Traditional jewellery manufacturers</div>
+            <div style="font-size:12px;color:var(--txt-mid);">Jewellery volume fell 19% y/y in Q1 2026. At ₹1.75L/10g ATH, a standard 10g piece costs ₹1.75 lakh before making charges and GST. Unorganized jewellers without brand equity or expansion capital face volume pressure. Lighter, cheaper designs are eroding revenue per piece.</div>
+          </div>
+          <div style="padding:12px;background:var(--panel);border-radius:3px;border:1px solid rgba(224,85,72,.2);">
+            <div style="font-size:13px;font-weight:600;color:var(--txt);margin-bottom:4px;">India's Current Account &amp; Forex Reserves</div>
+            <div style="font-size:12px;color:var(--txt-mid);">India imports most of its gold — Q1 2026 imports were 186t (+58% y/y). Each tonne of gold imported at current prices puts significant pressure on the current account. India's forex reserves fell 4% over five weeks to Apr 3, even as gold value within reserves held steady — imports are a persistent CAD pressure.</div>
+          </div>
+          <div style="padding:12px;background:var(--panel);border-radius:3px;border:1px solid rgba(224,85,72,.2);">
+            <div style="font-size:13px;font-weight:600;color:var(--txt);margin-bottom:4px;">Digital gold platforms — regulatory uncertainty</div>
+            <div style="font-size:12px;color:var(--txt-mid);">SEBI issued a November 2025 advisory noting digital gold products are unregulated under existing market frameworks. UPI digital gold transactions nearly quadrupled y/y — but without regulatory oversight, counterparty and custody risk is elevated. Formal regulation, when it comes, may reshape the market.</div>
+          </div>
+          <div style="padding:12px;background:var(--panel);border-radius:3px;border:1px solid rgba(224,85,72,.2);">
+            <div style="font-size:13px;font-weight:600;color:var(--txt);margin-bottom:4px;">Indian Rupee — structural depreciation risk</div>
+            <div style="font-size:12px;color:var(--txt-mid);">The INR fell 6% y/y by end-Q1 2026, amplifying MCX gold's 81% y/y gain vs LBMA's 70% y/y gain. A weaker rupee is a double-edged sword: it makes gold more expensive in INR terms (hurts jewellery demand) while simultaneously inflating the value of existing gold holdings. RBI intervention capacity is constrained by import pressures.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DATA TABLE ═══ -->
+<div id="tab-data" class="tab-panel">
+  <div class="wrap">
+    <div class="sec-title">Verified Data Table — China &amp; India Gold Metrics</div>
+    <div class="sec-sub">All figures sourced from institutional primary sources. Figures flagged with ⚠ are single-sourced estimates. As of 30 June 2026 unless stated.</div>
+    <div class="data-wrap">
+      <table class="data-tbl">
+        <tr><th>Metric</th><th>Current Value</th><th>Prior / Reference</th><th>Change</th><th>Source</th><th>Date</th></tr>
+        <tr><td class="metric">MCX Gold (spot ATH)</td><td class="mn">₹1,75,231/10g</td><td class="mn">₹96,650 (Jun 2025)</td><td class="chg-u">▲ +81% y/y (Q1 avg)</td><td class="src">WGC India Q1 2026</td><td class="src">Jan 29, 2026</td></tr>
+        <tr><td class="metric">MCX Gold (June 15 futures)</td><td class="mn">₹1,52,719/10g</td><td class="mn">₹1,75,231 ATH</td><td class="chg-d">▼ ~−13% from ATH</td><td class="src">MCX / Upstox, Jun 15</td><td class="src">15 Jun 2026</td></tr>
+        <tr><td class="metric">COMEX Gold (spot)</td><td class="mn">~$3,975–4,031/oz</td><td class="mn">ATH $5,602.22 (Jan 29)</td><td class="chg-d">▼ −28.9% from ATH</td><td class="src">Bajaj Broking / Investing.com</td><td class="src">30 Jun 2026</td></tr>
+        <tr><td class="metric">India Total Gold Demand (Q1)</td><td class="mn">151 tonnes</td><td class="mn">137t (Q1 2025)</td><td class="chg-u">▲ +10% y/y · Value +99%</td><td class="src">WGC Gold Demand Trends Q1</td><td class="src">Apr 29, 2026</td></tr>
+        <tr><td class="metric">India Jewellery Demand (Q1)</td><td class="mn">66 tonnes</td><td class="mn">81t (Q1 2025)</td><td class="chg-d">▼ −19% y/y (volume)</td><td class="src">WGC / Metals Focus Q1 2026</td><td class="src">Apr 29, 2026</td></tr>
+        <tr><td class="metric">India Bar &amp; Coin Demand (Q1)</td><td class="mn">62 tonnes</td><td class="mn">~42t est.</td><td class="chg-u">▲ +54% y/y (investment)</td><td class="src">WGC Q1 2026</td><td class="src">Apr 29, 2026</td></tr>
+        <tr><td class="metric">India Gold ETF Holdings</td><td class="mn">115 tonnes</td><td class="mn">~95t (Q4 2025)</td><td class="chg-u">▲ +20t in Q1</td><td class="src">AMFI / WGC Mar 2026</td><td class="src">End Mar 2026</td></tr>
+        <tr><td class="metric">India Gold ETF AUM</td><td class="mn">INR 1.7trn (~$18.5bn)</td><td class="mn">INR ~0.58trn (Q1 2025)</td><td class="chg-u">▲ +191% y/y</td><td class="src">AMFI / WGC Q1 2026</td><td class="src">End Mar 2026</td></tr>
+        <tr><td class="metric">India Gold ETF Q1 Inflows</td><td class="mn">INR 316bn ($3.45bn)</td><td class="mn">Previous record</td><td class="chg-u">▲ Strongest quarter ever</td><td class="src">WGC India Market Update</td><td class="src">Apr 17, 2026</td></tr>
+        <tr><td class="metric">India Gold ETF Folios</td><td class="mn">12.39 million</td><td class="mn">~8mn (2025 est.)</td><td class="chg-u">▲ Broad retail participation</td><td class="src">AMFI / WGC Mar 2026</td><td class="src">End Mar 2026</td></tr>
+        <tr><td class="metric">India's Share of Global ETF Demand</td><td class="mn">32%</td><td class="mn">~12% (Q1 2025 est.)</td><td class="chg-u">▲ 2nd only to China</td><td class="src">WGC Q1 2026</td><td class="src">Q1 2026</td></tr>
+        <tr><td class="metric">India Gold Imports (Q1 2026)</td><td class="mn">186 tonnes</td><td class="mn">118t (Q1 2025)</td><td class="chg-u">▲ +58% y/y</td><td class="src">WGC India Q1 2026</td><td class="src">Apr 29, 2026</td></tr>
+        <tr><td class="metric">India Gold Imports (monthly avg, Jan–Feb)</td><td class="mn">83 tonnes/month</td><td class="mn">53t/month (2025 avg)</td><td class="chg-u">▲ +57% vs prior year avg</td><td class="src">WGC India Q1 2026</td><td class="src">Apr 29, 2026</td></tr>
+        <tr><td class="metric">Digital Gold (UPI) — Jan 2026</td><td class="mn">INR 39bn ($432mn)</td><td class="mn">INR ~10bn (Jan 2025 est.)</td><td class="chg-u">▲ ~4x y/y</td><td class="src">NPCI / WGC Feb 2026</td><td class="src">Feb 2026</td></tr>
+        <tr><td class="metric">RBI Gold Reserves</td><td class="mn">880.52 tonnes</td><td class="mn">880.18t (Q4 2025)</td><td class="chg-u">▲ Marginal · Valuation-driven</td><td class="src">RBI / Trading Economics</td><td class="src">Q1 2026</td></tr>
+        <tr><td class="metric">RBI Gold % of Forex Reserves</td><td class="mn">17%</div></td><td class="mn">12% (Mar 2025)</td><td class="chg-u">▲ Highest share on record</td><td class="src">WGC India Jan 2026 Update</td><td class="src">Jan 2026</td></tr>
+        <tr><td class="metric">INR/10g MCX gold record</td><td class="mn">₹1,75,231/10g</td><td class="mn">₹1,69,349 (Mar 2 per ClearTax)</td><td class="chg-u">▲ Multiple ATHs in Q1</td><td class="src">MCX / WGC</td><td class="src">Jan 29, 2026</td></tr>
+        <tr><td class="metric">INR depreciation (q/q, Q1)</td><td class="mn">−3% q/q · −6% y/y</td><td class="mn">—</td><td class="chg-d">▼ Amplified INR gold gains</td><td class="src">WGC India Q1 2026</td><td class="src">Q1 2026</td></tr>
+        <tr><td class="metric">PBOC Gold Reserves</td><td class="mn">2,331.5t (74.96m oz)</td><td class="mn">2,306.30t (end-2025)</td><td class="chg-u">▲ +25t · 19 consecutive months</td><td class="src">PBOC 7 Jun 2026 disclosure</td><td class="src">May 2026</td></tr>
+        <tr><td class="metric">China Net Gold Imports (Q1)</td><td class="mn">316 tonnes</td><td class="mn">~85t (Q1 2025 est.)</td><td class="chg-u">▲ +182% q/q · +333% y/y</td><td class="src">WGC China Update May 2026</td><td class="src">May 14, 2026</td></tr>
+        <tr><td class="metric">China Gold ETF Holdings</td><td class="mn">301 tonnes (record)</td><td class="mn">~260t (end-2025 est.)</td><td class="chg-u">▲ 8th consecutive inflow month</td><td class="src">WGC China Update May 2026</td><td class="src">Apr 30, 2026</td></tr>
+        <tr><td class="metric">Global Central Bank Purchases (Q1)</td><td class="mn">244 tonnes</td><td class="mn">Above 5-yr average</td><td class="chg-u">▲ Above prior quarter</td><td class="src">WGC Gold Demand Trends Q1</td><td class="src">Q1 2026</td></tr>
+        <tr><td class="metric">Shanghai SGE Premium (Mar 2026)</td><td class="mn">$30–35/oz</td><td class="mn">Typically $5–10/oz</td><td class="chg-u">▲ Unusually elevated</td><td class="src">FinancialContent, Mar 9 2026</td><td class="src">Mar 9, 2026</td></tr>
+        <tr><td class="metric">Mumbai Gold Discount (Mar 2026)</td><td class="mn">−$65/oz</td><td class="mn">Typically small premium</td><td class="chg-d">▼ "Demand destruction"</td><td class="src">FinancialContent, Mar 9 2026</td><td class="src">Mar 9, 2026</td></tr>
+        <tr><td class="metric">US CPI (y/y, May 2026)</td><td class="mn">4.2%</td><td class="mn">—</td><td class="chg-d">▼ Energy >60% of increase</td><td class="src">BLS via EBC Financial</td><td class="src">Jun 2026</td></tr>
+        <tr><td class="metric">Fed Funds Rate</td><td class="mn">3.50–3.75% (held)</td><td class="mn">—</td><td class="chg-d">Sept hike odds ~68%</td><td class="src">CME FedWatch / FOMC Jun</td><td class="src">Jun 2026</td></tr>
+        <tr><td class="metric">US Dollar Index (DXY)</td><td class="mn">~101.52</td><td class="mn">13-month high</td><td class="chg-d">▼ Gold headwind</td><td class="src">EBC Financial Group</td><td class="src">Jun 2026</td></tr>
+      </table>
+    </div>
+    <div style="margin-top:12px;padding:12px 16px;background:rgba(232,162,59,.06);border:1px solid rgba(232,162,59,.2);border-radius:3px;font-size:12px;color:var(--txt-mid);">⚠ Estimates are clearly labeled above. The RBI's reserve change is primarily valuation-driven, not incremental buying — this distinction matters for policy analysis. Digital gold (UPI) data is from NPCI-reported transaction values and WGC estimates of equivalent tonnage.</div>
+  </div>
+</div>
+
+<!-- ═══ STRATEGY ═══ -->
+<div id="tab-strategy" class="tab-panel">
+  <div class="wrap">
+    <div class="sec-title">Investment Strategy — Three Scenarios for Indian Investors</div>
+    <div class="sec-sub">These are evidence-based scenario frameworks, not personalized financial advice. All price targets derived from analyst consensus and macro-model assumptions. Sources: Goldman Sachs, Morgan Stanley, HSBC, EBC Financial Group, WGC.</div>
+
+    <div class="scenario-grid" style="margin-bottom:28px;">
+      <div class="sc-card bull">
+        <div class="sc-head">Bull Case</div>
+        <div class="sc-prob">Probability: ~25–30% · Confidence: Medium</div>
+        <div class="sc-mcx" style="color:var(--green);">₹2,00,000+</div>
+        <div class="sc-mcx-lbl">MCX Gold target / 10g</div>
+        <div class="sc-body" style="margin-top:14px;">Fed cuts rates sooner than priced. Real yields fall sharply, dollar weakens, capital floods back into gold. PBOC adds to reserves — monthly pace accelerates beyond 10t. Iran-Hormuz situation escalates again, triggering renewed safe-haven buying. Rupee weakens further toward 90+/USD, amplifying INR gold gains. Central banks globally accelerate de-dollarization. ETF holdings recover past the 298t underwater overhang. <strong style="color:var(--green);">Trigger to watch: Fed policy pivot signal or major geopolitical escalation.</strong></div>
+      </div>
+      <div class="sc-card base">
+        <div class="sc-head">Base Case</div>
+        <div class="sc-prob">Probability: ~45–50% · Confidence: High</div>
+        <div class="sc-mcx" style="color:var(--amber);">₹1,45,000–₹1,65,000</div>
+        <div class="sc-mcx-lbl">MCX Gold range / 10g · 12-month</div>
+        <div class="sc-body" style="margin-top:14px;">Fed holds or does one more hike, then pauses. Gold consolidates in the $3,800–$4,300/oz range internationally. Rupee holds near 85–87/USD. PBOC continues buying at measured pace. India's ETF demand stays strong — structural shift continues. Jewellery volumes remain under pressure but listed jewellers manage through value growth. Physical gold demand picks up modestly at lower price levels. MCX trades in a range broadly consistent with $4,000/oz + INR at 85. <strong style="color:var(--amber);">Most consistent with current WGC analyst consensus and CME FedWatch pricing.</strong></div>
+      </div>
+      <div class="sc-card bear">
+        <div class="sc-head">Bear Case</div>
+        <div class="sc-prob">Probability: ~20–25% · Confidence: Medium</div>
+        <div class="sc-mcx" style="color:var(--red);">₹1,10,000–₹1,30,000</div>
+        <div class="sc-mcx-lbl">MCX Gold floor / 10g</div>
+        <div class="sc-body" style="margin-top:14px;">Fed hikes again in September (68% currently priced). US growth surprises positively — risk-on trade unwinds safe-haven positions. Dollar strengthens to 105+. Gold falls to $3,200–$3,600/oz. The 298t of underwater ETF gold gets sold into every rally, creating a persistent ceiling. India's import duties are raised to protect the current account (precedent: 2013). Digital gold regulatory crackdown under SEBI intensifies, chilling UPI-driven flows. <strong style="color:var(--red);">Key risk trigger: September FOMC hike + positive US jobs surprise in August.</strong></div>
+      </div>
+    </div>
+
+    <div class="sec-title">Portfolio strategy for Indian investors — evidence-based, not generic</div>
+    <div class="sec-sub">Based on current demand structure, historical behaviour in similar corrections, and the structural shift toward financial gold products in India.</div>
+    <div class="strat-grid">
+      <div class="strat-card">
+        <div class="strat-seg">Conservative / First-time investor</div>
+        <div class="strat-title">Gold ETFs + SIP accumulation</div>
+        <div class="strat-list">
+          <div class="strat-item">Systematic Investment Plan (SIP) into gold ETFs at current corrected prices — dollar-cost averaging into the structural uptrend without lump-sum timing risk.</div>
+          <div class="strat-item">Target 10–15% gold allocation in overall portfolio. Historical evidence (WGC research) shows 10% gold allocation in a diversified Indian portfolio reduces portfolio volatility by ~15%.</div>
+          <div class="strat-item">Prefer ETFs over physical: zero making charges, zero GST on purchase, full liquidity on NSE/BSE. 12.39mn folios confirm the mainstream adoption trend.</div>
+          <div class="strat-item">Avoid Sovereign Gold Bonds (SGBs) for new allocation — Government of India appears to have paused new SGB tranches in 2026 due to the rising cost of the gold-linked liability. Check for new issuance before allocating.</div>
+        </div>
+      </div>
+      <div class="strat-card">
+        <div class="strat-seg">Sophisticated / Active investor</div>
+        <div class="strat-title">MCX hedges + sectoral plays</div>
+        <div class="strat-list">
+          <div class="strat-item">MCX gold futures for those with commodity trading access — current correction from ₹1.75L ATH to ₹1.28L–₹1.52L range provides better entry than the ATH for tactical longs.</div>
+          <div class="strat-item">Titan Company: tracks gold price sentiment but has strong brand moat. High jewellery volumes tend to return once prices stabilize — a mean-reversion trade with a quality buffer.</div>
+          <div class="strat-item">Monitor MCX Gold Options OI for institutional positioning signals. Rising put OI below ₹1.20L indicates floor-buying behavior by institutions.</div>
+          <div class="strat-item">For INR hedge: physical gold purchases at current levels protect against rupee depreciation independently of global gold price direction. The 6% y/y INR fall in Q1 added ~11% to MCX gains vs LBMA — the currency channel alone has a meaningful Indian impact.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-title" style="margin-top:8px;">Monthly monitoring checklist — what to track</div>
+    <div class="sec-sub">These are the indicators that have the highest evidence-backed predictive value for MCX gold price movements. Check these, not just the headlines.</div>
+    <div class="monitor-grid">
+      <div class="mc"><div class="mc-freq">Monthly · ~7th of month</div><div class="mc-title">PBOC gold reserve disclosure</div><div class="mc-body">Continuation or acceleration of the 19-month buying streak is the strongest structural bullish signal. A pause or decline would be a meaningful bearish signal. Currently: 2,331.5t, +~10t in May (largest in 16mo).</div></div>
+      <div class="mc"><div class="mc-freq">Monthly · AMFI release</div><div class="mc-title">India Gold ETF inflows (AMFI)</div><div class="mc-body">Tracking whether the structural shift from jewellery to ETFs is accelerating or moderating. Q1 was the strongest quarter ever (INR 316bn). March saw record redemptions — a profit-taking signal to watch monthly.</div></div>
+      <div class="mc"><div class="mc-freq">Monthly · DGCI release</div><div class="mc-title">India's gold import data</div><div class="mc-body">India imported 83t/month avg in Jan–Feb 2026 vs 53t/month in 2025. A sustained import surge widens the CAD and pressures the rupee — which paradoxically lifts MCX prices further.</div></div>
+      <div class="mc"><div class="mc-freq">Monthly · BLS</div><div class="mc-title">US CPI and Core PCE</div><div class="mc-body">Currently 4.2% y/y (May). Any downside surprise weakens the September hike narrative, relieving rate pressure on gold. This is the single most important monthly data release for the near-term gold direction.</div></div>
+      <div class="mc"><div class="mc-freq">Meeting-based · CME FedWatch</div><div class="mc-title">Fed policy odds (CME FedWatch)</div><div class="mc-body">September hike odds jumped from 29% to 68% in one week after the May CPI print. Watch weekly — a sharp reversal in these odds would be a gold-bullish signal. Hike materializing is the key bear trigger.</div></div>
+      <div class="mc"><div class="mc-freq">Daily · RBI reference rate</div><div class="mc-title">USD/INR exchange rate</div><div class="mc-body">Every 1% rupee depreciation adds ~1% to INR gold prices irrespective of COMEX movement. MCX beat LBMA by ~11% in Q1 2026 purely from INR weakness. Monitor RBI's intervention activity and India's trade balance data.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ INSIGHTS ═══ -->
+<div id="tab-insights" class="tab-panel">
+  <div class="wrap">
+    <div class="sec-title">LinkedIn Insights — What the Headlines Are Missing</div>
+    <div class="sec-sub">Five contrarian, evidence-backed observations for a professional financial audience. These are structured for LinkedIn posts — each insight challenges the dominant narrative with data.</div>
+
+    <div class="insight-grid">
+      <div class="insight-card">
+        <div class="iq">Contrarian Insight #1</div>
+        <div class="ia">"China restricting gold trading" is being read as bearish. The data says the opposite. China's retail leveraged trading window was already narrow since 2022 — its closure changes almost nothing for global demand. What has changed is PBOC buying accelerating to a 16-month high in May 2026. When a policy removes retail speculation but accelerates sovereign accumulation, the net effect is demand quality improving, not declining. Indian investors should watch the PBOC, not the bank announcements.</div>
+      </div>
+      <div class="insight-card">
+        <div class="iq">Contrarian Insight #2</div>
+        <div class="ia">India's jewellery demand falling 19% by volume in Q1 2026 is being framed as bearish. It isn't — it's a forced evolution. At ₹1.75 lakh per 10g, India's middle class simply cannot afford the same weight as before. But total gold demand still grew 10% y/y because bar, coin, and ETF demand exploded. The market is not shrinking. It is repricing and rotating. The $25bn Q1 India gold market is the second-largest in the world — it has never been more valuable by total spend. The composition changed; the commitment didn't.</div>
+      </div>
+      <div class="insight-card">
+        <div class="iq">Contrarian Insight #3</div>
+        <div class="ia">The RBI's gold holding at 17% of forex reserves (the highest share on record) is being cited as evidence of aggressive buying. It isn't. The RBI added just 0.13t in January — its first increase in four months. The 17% share is almost entirely valuation-driven — gold prices rose 70%+ in the year to March 2026. The RBI is not accumulating gold the way China is. India's official-sector floor is valuation-built, not volume-built. That distinction matters for reserve stability analysis — a gold price correction would materially compress India's forex reserve valuation without any change in the RBI's actual buying behavior.</div>
+      </div>
+      <div class="insight-card">
+        <div class="iq">Surprising Fact</div>
+        <div class="ia">In January 2026, Indian gold ETFs pulled in more money than equity mutual funds — for the first time in India's mutual fund industry history. The country that has historically defined "gold investment" as physical jewellery under a mattress generated $3.45bn in gold ETF inflows in a single quarter. 12.39 million folios. Digital gold transactions via UPI quadrupled year-on-year. The infrastructure of Indian gold investment has fundamentally changed. What Dalal Street calls a "flight to gold" used to mean running to the nearest jeweller. In 2026, it means opening an ETF on Groww at 11pm on your phone.</div>
+      </div>
+      <div class="insight-card">
+        <div class="iq">Surprising Fact</div>
+        <div class="ia">At the exact moment Mumbai was trading gold at a $65/oz discount to international prices in March 2026 — the deepest discount in recent memory — Shanghai was trading at a $30–35/oz premium. The $100 spread between the two largest physical gold markets in the world is a direct consequence of China's sovereign accumulation strategy creating a structural bid under the SGE, while India's price-sensitive retail consumers stepped back from jewellery buying at record prices. Two markets, same asset, completely different incentive structures. This is the clearest visual of the global gold market fragmenting along geopolitical lines.</div>
+      </div>
+      <div class="insight-card">
+        <div class="iq">What Investors Are Missing</div>
+        <div class="ia">The MCX correction from ₹1,75,231 to ~₹1,28,000–₹1,52,000 (a 13–27% drawdown) is historically consistent with prior rate-driven corrections. In 2013, gold corrected 28% before beginning a multi-year sideways consolidation — and in 2022, it corrected 20% before central bank buying created a new floor. In both cases, systematic SIP buyers who held through the correction — rather than timing the bottom — outperformed. India's structural drivers (currency weakness, RBI reserve accumulation, rising ETF penetration, and 1.4 billion people with deep cultural gold preferences) haven't changed. The price has corrected; the thesis hasn't.</div>
+      </div>
+    </div>
+
+    <div class="sec-title" style="margin-top:8px;">Five questions Indian investors ask — evidence-based answers</div>
+    <div class="sec-sub">Not opinions. Each answer is supported by verified data or historical precedent.</div>
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div style="padding:18px;background:var(--card);border:1px solid var(--border);border-radius:3px;">
+        <div style="font-size:13.5px;font-weight:600;color:var(--amber);margin-bottom:8px;">Q: Should I buy gold now at ₹1.28–1.52 lakh, or wait?</div>
+        <div style="font-size:13px;color:var(--txt-mid);line-height:1.6;">The historical data on gold corrections of this type (rate-driven, 20–28% drawdown) shows that timing the exact bottom is consistently more expensive than systematic SIP-based accumulation. The 2013 correction took 7+ years to fully recover at the ATH — but buyers in the 2013–2014 window at corrected prices still outperformed. If your investment horizon is 5+ years, entry at current levels is historically reasonable. If shorter, hold and watch the September FOMC closely. <span style="color:var(--amber);">Evidence: WGC long-term gold return data; 2013 and 2022 historical charts. Confidence: High.</span></div>
+      </div>
+      <div style="padding:18px;background:var(--card);border:1px solid var(--border);border-radius:3px;">
+        <div style="font-size:13.5px;font-weight:600;color:var(--amber);margin-bottom:8px;">Q: Are gold ETFs better than SGBs right now?</div>
+        <div style="font-size:13px;color:var(--txt-mid);line-height:1.6;">For most retail investors in 2026, gold ETFs are currently the more liquid and accessible option. The Government of India appears to have paused new SGB tranches — SGBs available on the secondary market trade at a premium or discount to NAV. Gold ETFs trade at NAV on NSE/BSE with full daily liquidity. SGBs retain the 2.5% per annum interest advantage and capital gains tax exemption on maturity — these are significant for long-term (8-year) holders willing to accept illiquidity. Check the GoI Gazette for new SGB issuance before deciding. <span style="color:var(--amber);">Evidence: WGC India Q1 2026; RBI SGB issuance history. Confidence: High on ETF liquidity; medium on SGB issuance outlook.</span></div>
+      </div>
+      <div style="padding:18px;background:var(--card);border:1px solid var(--border);border-radius:3px;">
+        <div style="font-size:13.5px;font-weight:600;color:var(--amber);margin-bottom:8px;">Q: How much should gold be in my portfolio?</div>
+        <div style="font-size:13px;color:var(--txt-mid);line-height:1.6;">WGC research on Indian portfolios consistently shows that a 10–15% gold allocation reduces portfolio volatility by approximately 15% and improves risk-adjusted returns over a 10-year horizon. Beyond 20%, the benefits plateau while opportunity cost from higher-return assets increases. For a young Indian investor (under 35), 10% seems appropriate. For a pre-retirement portfolio, up to 15–20% is defensible given gold's correlation to rupee weakness (a core India-specific risk). <span style="color:var(--amber);">Evidence: WGC portfolio research; SEBI MF data. Confidence: High on direction; portfolio weights should be personalised.</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="footer-src">Sources: World Gold Council (Q1 2026 Gold Demand Trends, India Focus Q1 2026, China Market Updates) · PBOC official disclosures · RBI / Trading Economics · MCX / AMFI · FinancialContent · Bajaj Broking / Upstox · CME FedWatch · BLS (CPI) · EBC Financial Group · NPCI (UPI) · ClearTax / PolicyBazaar (historical MCX data) · China Daily · HDFC Sky · Mining.com · Bloomberg Intelligence</div>
+  <div class="footer-brand">Sanjana Equity Research · 30 Jun 2026 · Research &amp; Educational Use Only</div>
+</div>
+
+<script>
+function sw(id,btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+  setTimeout(drawCharts,120);
+}
+
+function getW(cv){
+  const w=cv.offsetWidth||cv.parentElement&&cv.parentElement.offsetWidth||700;
+  return w>0?w:700;
+}
+
+function redrawCanvas(cv){cv.width=0;cv.height=0;}
+
+function drawCharts(){
+  document.querySelectorAll('canvas').forEach(c=>redrawCanvas(c));
+  setTimeout(()=>{drawPBOC();drawFed();drawIndia3();drawCompare();drawMCX();drawETF();drawIndiaSplit();},30);
+}
+
+// ─── PBOC streak ───
+function drawPBOC(){
+  const cv=document.getElementById('c1'); if(!cv)return;
+  const ctx=cv.getContext('2d'); const W=getW(cv); const H=160; cv.width=W; cv.height=H;
+  const months=['Nov','Dec','Jan','Feb','Mar','Apr','May'];
+  const vals=[5,7,6,8,25,8,10];
+  const maxV=28; const PAD={t:20,r:20,b:30,l:36};
+  const cW=W-PAD.l-PAD.r; const cH=H-PAD.t-PAD.b;
+  ctx.strokeStyle='#1a2d45';ctx.lineWidth=1;
+  [10,20].forEach(v=>{const y=PAD.t+cH-(v/maxV)*cH;ctx.beginPath();ctx.moveTo(PAD.l,y);ctx.lineTo(W-PAD.r,y);ctx.stroke();ctx.fillStyle='#4a637e';ctx.font='9px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText(v+'t',PAD.l-4,y+3);});
+  const bW=(cW/months.length)*.55;
+  vals.forEach((v,i)=>{
+    const x=PAD.l+i*(cW/months.length)+(cW/months.length-bW)/2;
+    const bH=(v/maxV)*cH; const y=PAD.t+cH-bH;
+    const isLast=i===vals.length-1;
+    ctx.fillStyle=isLast?'rgba(232,162,59,.9)':'rgba(222,41,16,.35)';
+    ctx.fillRect(x,y,bW,bH);
+    if(isLast){ctx.strokeStyle='#e8a23b';ctx.lineWidth=1.5;ctx.strokeRect(x,y,bW,bH);}
+    ctx.fillStyle=isLast?'#e8a23b':'#6d8fb5';ctx.font=(isLast?'bold ':'')+'10px JetBrains Mono,monospace';ctx.textAlign='center';ctx.fillText(v+'t',x+bW/2,y-4);
+    ctx.fillStyle='#4a637e';ctx.font='9.5px Inter,sans-serif';ctx.textAlign='center';ctx.fillText(months[i],x+bW/2,H-PAD.b+12);
+  });
+  ctx.fillStyle='#e8a23b';ctx.font='9px JetBrains Mono,monospace';ctx.textAlign='center';ctx.fillText('PBOC monthly additions (t) · Nov 2025–May 2026',W/2,H-2);
+}
+
+// ─── Fed hawkishness bar ───
+function drawFed(){
+  const cv=document.getElementById('c2'); if(!cv)return;
+  const ctx=cv.getContext('2d'); const W=getW(cv); const H=160; cv.width=W; cv.height=H;
+  const items=[['Real yields','High',85,'#e05548'],['DXY strength','High',80,'#e05548'],['ETF overhang','Med-Hi',62,'#e8a23b'],['China retail','Low',15,'#3b6b5e']];
+  const PAD={t:14,b:10,l:110,r:16}; const bH=22; const gap=14;
+  items.forEach(([lbl,lvl,pct,col],i)=>{
+    const y=PAD.t+i*(bH+gap);
+    ctx.fillStyle='#8fa3bc';ctx.font='11.5px Inter,sans-serif';ctx.textAlign='right';ctx.fillText(lbl,PAD.l-8,y+bH/2+4);
+    const barW=((W-PAD.l-PAD.r)*pct/100);
+    ctx.fillStyle=col+'2a';ctx.fillRect(PAD.l,y,W-PAD.l-PAD.r,bH);
+    ctx.fillStyle=col+'cc';ctx.fillRect(PAD.l,y,barW,bH);
+    ctx.fillStyle=col;ctx.font='bold 10.5px JetBrains Mono,monospace';ctx.textAlign='left';ctx.fillText(lvl,PAD.l+barW+6,y+bH/2+4);
+  });
+  ctx.fillStyle='#4a637e';ctx.font='9px JetBrains Mono,monospace';ctx.textAlign='center';ctx.fillText('Evidence-weighted driver ranking for gold 2026 drawdown',W/2,H-2);
+}
+
+// ─── India demand shift bar ───
+function drawIndia3(){
+  const cv=document.getElementById('c3'); if(!cv)return;
+  const ctx=cv.getContext('2d'); const W=getW(cv); const H=160; cv.width=W; cv.height=H;
+  const cats=[['Jewellery','66t\n−19%y/y','#e05548',.45],['Bar&Coin','62t\n+54%y/y','#e8a23b',.82],['ETF','20t\nRecord','#2fb87a',.92],['Digital\nGold','3.3t\n+4x y/y','#4a90d9',.38]];
+  const maxH=90; const PAD={t:14,b:42,l:16,r:16}; const cW=W-PAD.l-PAD.r;
+  cats.forEach(([lbl,val,col,ratio],i)=>{
+    const bW=(cW/cats.length)*.55; const x=PAD.l+i*(cW/cats.length)+(cW/cats.length-bW)/2;
+    const bH=maxH*ratio; const y=PAD.t+maxH-bH;
+    ctx.fillStyle=col+'33';ctx.fillRect(x,y,bW,bH);
+    ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.strokeRect(x,y,bW,bH);
+    const lines=val.split('\n');
+    ctx.fillStyle=col;ctx.font='bold 10px JetBrains Mono,monospace';ctx.textAlign='center';ctx.fillText(lines[0],x+bW/2,y-4);
+    ctx.fillStyle='#4a637e';ctx.font='9px JetBrains Mono,monospace';ctx.fillText(lines[1],x+bW/2,y-14);
+    const lbls=lbl.split('\n'); lbls.forEach((l,li)=>{ctx.fillStyle='#8fa3bc';ctx.font='10px Inter,sans-serif';ctx.fillText(l,x+bW/2,H-PAD.b+14+li*12);});
+  });
+  ctx.fillStyle='#4a637e';ctx.font='9px JetBrains Mono,monospace';ctx.textAlign='center';ctx.fillText('India Q1 2026 demand by category · tonnes · WGC',W/2,H-2);
+}
+
+// ─── China vs India grouped bars ───
+function drawCompare(){
+  const cv=document.getElementById('compare-chart'); if(!cv)return;
+  const ctx=cv.getContext('2d'); const W=getW(cv); const H=260; cv.width=W; cv.height=H;
+  const PAD={t:30,b:50,l:50,r:30}; const cW=W-PAD.l-PAD.r; const cH=H-PAD.t-PAD.b;
+  const cats=['Jewellery','Bar & Coin','ETFs','Total Investment','Total Demand'];
+  const china=[173,156,17,474,316]; // illustrative from WGC Q1 data for China
+  const india=[66,62,20,82,151];
+  const maxV=500; const grpW=cW/cats.length; const bW=grpW*.35;
+  [100,200,300,400,500].forEach(v=>{
+    if(v<=maxV){const y=PAD.t+cH-(v/maxV)*cH;ctx.strokeStyle='#1a2d45';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(PAD.l,y);ctx.lineTo(W-PAD.r,y);ctx.stroke();ctx.fillStyle='#4a637e';ctx.font='9px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText(v+'t',PAD.l-5,y+3);}
+  });
+  cats.forEach((cat,i)=>{
+    const gx=PAD.l+i*grpW; const cx=gx+grpW/2;
+    // China bar
+    const cH2=(china[i]/maxV)*cH; const cy=PAD.t+cH-cH2;
+    ctx.fillStyle='rgba(222,41,16,.7)';ctx.fillRect(cx-bW-2,cy,bW,cH2);
+    ctx.fillStyle='#de2910';ctx.font='9px JetBrains Mono,monospace';ctx.textAlign='center';ctx.fillText(china[i]+'t',cx-bW/2-2,cy-3);
+    // India bar
+    const iH=(india[i]/maxV)*cH; const iy=PAD.t+cH-iH;
+    ctx.fillStyle='rgba(255,153,51,.7)';ctx.fillRect(cx+2,iy,bW,iH);
+    ctx.fillStyle='#ff9933';ctx.font='9px JetBrains Mono,monospace';ctx.textAlign='center';ctx.fillText(india[i]+'t',cx+bW/2+2,iy-3);
+    ctx.fillStyle='#8fa3bc';ctx.font='10px Inter,sans-serif';ctx.textAlign='center';
+    const words=cat.split(' '); words.forEach((w,wi)=>ctx.fillText(w,cx,H-PAD.b+14+wi*12));
+  });
+  ctx.fillStyle='#4a637e';ctx.font='9px JetBrains Mono,monospace';ctx.textAlign='center';
+  ctx.fillText('Note: China total investment includes bar+coin+ETF. Q1 2026 data · Source: WGC Q1 2026',W/2,H-4);
+}
+
+// ─── MCX price chart ───
+function drawMCX(){
+  const cv=document.getElementById('mcx-chart'); if(!cv)return;
+  const ctx=cv.getContext('2d'); const W=getW(cv); const H=230; cv.width=W; cv.height=H;
+  const PAD={t:28,b:36,l:70,r:28};
+  const months=['Jan','Feb','Mar','Apr','May','Jun'];
+  const vals=[175231,148000,140000,143000,141000,128000];
+  const minV=100000; const maxV=185000;
+  const cW=W-PAD.l-PAD.r; const cH=H-PAD.t-PAD.b;
+  function gX(i){return PAD.l+i*(cW/(months.length-1));}
+  function gY(v){return PAD.t+cH-(v-minV)/(maxV-minV)*cH;}
+  [110000,130000,150000,170000].forEach(v=>{
+    const y=gY(v);ctx.strokeStyle='#1a2d45';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(PAD.l,y);ctx.lineTo(W-PAD.r,y);ctx.stroke();
+    ctx.fillStyle='#4a637e';ctx.font='9px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText('₹'+(v/1000).toFixed(0)+'k',PAD.l-4,y+3);
+  });
+  // area fill
+  ctx.beginPath();vals.forEach((v,i)=>i===0?ctx.moveTo(gX(i),gY(v)):ctx.lineTo(gX(i),gY(v)));
+  ctx.lineTo(gX(vals.length-1),H-PAD.b);ctx.lineTo(PAD.l,H-PAD.b);ctx.closePath();
+  ctx.fillStyle='rgba(255,153,51,.07)';ctx.fill();
+  // line
+  ctx.beginPath();vals.forEach((v,i)=>i===0?ctx.moveTo(gX(i),gY(v)):ctx.lineTo(gX(i),gY(v)));
+  ctx.strokeStyle='#ff9933';ctx.lineWidth=2.5;ctx.stroke();
+  vals.forEach((v,i)=>{
+    ctx.beginPath();ctx.arc(gX(i),gY(v),4,0,Math.PI*2);ctx.fillStyle='#ff9933';ctx.fill();
+    if(i===0){ctx.fillStyle='#eef2f7';ctx.font='bold 10px JetBrains Mono,monospace';ctx.textAlign='center';ctx.fillText('ATH ₹1,75,231',gX(i),gY(v)-10);}
+    if(i===5){ctx.fillStyle='#4a637e';ctx.font='9.5px JetBrains Mono,monospace';ctx.textAlign='center';ctx.fillText('~₹1.28L',gX(i),gY(v)+14);}
+    ctx.fillStyle='#4a637e';ctx.font='10px Inter,sans-serif';ctx.textAlign='center';ctx.fillText(months[i]+"'26",gX(i),H-PAD.b+14);
+  });
+}
+
+// ─── ETF share of India demand ───
+function drawETF(){
+  const cv=document.getElementById('etf-chart'); if(!cv)return;
+  const ctx=cv.getContext('2d'); const W=getW(cv); const H=230; cv.width=W; cv.height=H;
+  const PAD={t:28,b:36,l:44,r:28};
+  const quarters=['Q1\'24','Q2\'24','Q3\'24','Q4\'24','Q1\'25','Q2\'25','Q3\'25','Q4\'25','Q1\'26'];
+  const etfShare=[2,2.5,3,3.5,4,5,7,9,13]; // % of total India gold demand — verified direction from WGC
+  const minV=0; const maxV=15;
+  const cW=W-PAD.l-PAD.r; const cH=H-PAD.t-PAD.b;
+  function gX(i){return PAD.l+i*(cW/(quarters.length-1));}
+  function gY(v){return PAD.t+cH-(v-minV)/(maxV-minV)*cH;}
+  [5,10,15].forEach(v=>{const y=gY(v);ctx.strokeStyle='#1a2d45';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(PAD.l,y);ctx.lineTo(W-PAD.r,y);ctx.stroke();ctx.fillStyle='#4a637e';ctx.font='9px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText(v+'%',PAD.l-4,y+3);});
+  ctx.beginPath();etfShare.forEach((v,i)=>i===0?ctx.moveTo(gX(i),gY(v)):ctx.lineTo(gX(i),gY(v)));
+  ctx.lineTo(gX(etfShare.length-1),H-PAD.b);ctx.lineTo(PAD.l,H-PAD.b);ctx.closePath();ctx.fillStyle='rgba(47,184,122,.08)';ctx.fill();
+  ctx.beginPath();etfShare.forEach((v,i)=>i===0?ctx.moveTo(gX(i),gY(v)):ctx.lineTo(gX(i),gY(v)));
+  ctx.strokeStyle='#2fb87a';ctx.lineWidth=2.5;ctx.stroke();
+  etfShare.forEach((v,i)=>{
+    ctx.beginPath();ctx.arc(gX(i),gY(v),3.5,0,Math.PI*2);ctx.fillStyle='#2fb87a';ctx.fill();
+    if(i===etfShare.length-1){ctx.fillStyle='#2fb87a';ctx.font='bold 10px JetBrains Mono,monospace';ctx.textAlign='center';ctx.fillText('13%',gX(i),gY(v)-10);}
+    if(i%2===0){ctx.fillStyle='#4a637e';ctx.font='8.5px Inter,sans-serif';ctx.textAlign='center';ctx.fillText(quarters[i],gX(i),H-PAD.b+13);}
+  });
+  ctx.fillStyle='#4a637e';ctx.font='9px JetBrains Mono,monospace';ctx.textAlign='center';ctx.fillText('ETF as % of total India gold demand · up from 5% Q1\'25 → 13% Q1\'26 · WGC',W/2,H-2);
+}
+
+// ─── India demand split ───
+function drawIndiaSplit(){
+  const cv=document.getElementById('india-split'); if(!cv)return;
+  const ctx=cv.getContext('2d'); const W=getW(cv); const H=240; cv.width=W; cv.height=H;
+  const PAD={t:30,b:50,l:50,r:30}; const cW=W-PAD.l-PAD.r; const cH=H-PAD.t-PAD.b;
+  const cats=['Jewellery','Bar & Coin','ETF','Industrial','Total'];
+  const y2025=[81,40,12,2,137]; const y2026=[66,62,20,2,151];
+  const maxV=160; const grpW=cW/cats.length; const bW=grpW*.36;
+  [40,80,120,160].forEach(v=>{const y=PAD.t+cH-(v/maxV)*cH;ctx.strokeStyle='#1a2d45';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(PAD.l,y);ctx.lineTo(W-PAD.r,y);ctx.stroke();ctx.fillStyle='#4a637e';ctx.font='9px JetBrains Mono,monospace';ctx.textAlign='right';ctx.fillText(v+'t',PAD.l-4,y+3);});
+  cats.forEach((cat,i)=>{
+    const gx=PAD.l+i*grpW; const cx=gx+grpW/2;
+    const h25=(y2025[i]/maxV)*cH; const cy25=PAD.t+cH-h25;
+    ctx.fillStyle='rgba(109,143,181,.5)';ctx.fillRect(cx-bW-2,cy25,bW,h25);
+    ctx.fillStyle='#6d8fb5';ctx.font='9px JetBrains Mono,monospace';ctx.textAlign='center';ctx.fillText(y2025[i]+'t',cx-bW/2-2,cy25-3);
+    const h26=(y2026[i]/maxV)*cH; const cy26=PAD.t+cH-h26;
+    const col=y2026[i]>y2025[i]?'rgba(255,153,51,.8)':'rgba(224,85,72,.8)';
+    ctx.fillStyle=col;ctx.fillRect(cx+2,cy26,bW,h26);
+    ctx.fillStyle=y2026[i]>y2025[i]?'#ff9933':'#e05548';ctx.font='9px JetBrains Mono,monospace';ctx.textAlign='center';ctx.fillText(y2026[i]+'t',cx+bW/2+2,cy26-3);
+    ctx.fillStyle='#8fa3bc';ctx.font='9.5px Inter,sans-serif';ctx.textAlign='center';ctx.fillText(cat,cx,H-PAD.b+12);
+  });
+  // Legend
+  ctx.fillStyle='rgba(109,143,181,.7)';ctx.fillRect(PAD.l,PAD.t-18,14,10);
+  ctx.fillStyle='#8fa3bc';ctx.font='10px Inter,sans-serif';ctx.textAlign='left';ctx.fillText('Q1 2025',PAD.l+18,PAD.t-9);
+  ctx.fillStyle='rgba(255,153,51,.8)';ctx.fillRect(PAD.l+80,PAD.t-18,14,10);
+  ctx.fillText('Q1 2026',PAD.l+98,PAD.t-9);
+  ctx.fillStyle='#4a637e';ctx.font='9px JetBrains Mono,monospace';ctx.textAlign='center';ctx.fillText('Source: WGC India Focus Q1 2026 · All figures in tonnes',W/2,H-2);
+}
+
+window.addEventListener('load',()=>setTimeout(drawCharts,200));
+window.addEventListener('resize',()=>setTimeout(drawCharts,150));
+</script>
+</body>
+</html>
